@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BD Messenger — Phone sign-in</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f7f5;font-family:Arial,sans-serif;color:#17352c}
+    main{max-width:430px;margin:28px auto;padding:24px;background:#fff;border-radius:18px;box-shadow:0 8px 28px #1232}
+    h1{margin:0 0 8px;color:#087a55;font-size:25px}
+    p{line-height:1.5;color:#52645d}
+    label{display:block;margin:18px 0 7px;font-weight:600}
+    input{width:100%;padding:14px;border:1px solid #cbd8d1;border-radius:10px;font-size:16px}
+    button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:10px;background:#087a55;color:white;font-size:16px;font-weight:700}
+    button:disabled{opacity:.55}
+    #status{margin-top:16px;padding:12px;border-radius:10px;background:#eef7f2;white-space:pre-wrap}
+    .small{font-size:12px;color:#718078}
+    #recaptcha-container{margin-top:14px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>BD Messenger</h1>
+  <p>মোবাইল নম্বরে OTP পাঠিয়ে সাইন ইন করার পরীক্ষামূলক পৃষ্ঠা।</p>
+
+  <label for="phone">মোবাইল নম্বর</label>
+  <input id="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
+  <div id="recaptcha-container"></div>
+  <button id="send">OTP পাঠাও</button>
+
+  <label for="otp">OTP কোড</label>
+  <input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="৬ সংখ্যার কোড">
+  <button id="verify">OTP যাচাই করো</button>
+  <div id="status" role="status">প্রস্তুত। নম্বরটি +880 দিয়ে লিখবে।</div>
+  <p class="small">নোট: এটি প্রাথমিক পরীক্ষামূলক পৃষ্ঠা; সম্পূর্ণ মেসেজিং অ্যাপ নয়।</p>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBI9IxqsQ3I4W2CpTN4jWNDgtdcJum_2Jg",
+  authDomain: "bd-messenger-411f0.firebaseapp.com",
+  projectId: "bd-messenger-411f0",
+  storageBucket: "bd-messenger-411f0.firebasestorage.app",
+  messagingSenderId: "923198180409",
+  appId: "1:923198180409:web:02b0e565dfb07390a291e8"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+auth.useDeviceLanguage();
+
+const statusBox = document.getElementById('status');
+const sendBtn = document.getElementById('send');
+const verifyBtn = document.getElementById('verify');
+let confirmationResult = null;
+let verifier = null;
+
+function status(message){ statusBox.textContent = message; }
+
+function setupRecaptcha(){
+  if (verifier) return;
+  verifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+    size: 'normal',
+    callback: () => status('reCAPTCHA সম্পন্ন হয়েছে। এখন OTP পাঠাতে পারো।'),
+    'expired-callback': () => status('reCAPTCHA-এর সময় শেষ হয়েছে। আবার চেষ্টা করো।')
+  });
+  verifier.render().catch(err => status('reCAPTCHA চালু হয়নি: ' + err.message));
+}
+
+sendBtn.addEventListener('click', async () => {
+  const phone = document.getElementById('phone').value.trim().replace(/\s+/g,'');
+  if (!/^\+8801[3-9]\d{8}$/.test(phone)) {
+    status('সঠিক নম্বর লিখো: +8801XXXXXXXXX');
+    return;
+  }
+  sendBtn.disabled = true;
+  try {
+    setupRecaptcha();
+    await verifier.render();
+    confirmationResult = await auth.signInWithPhoneNumber(phone, verifier);
+    status('OTP পাঠানো হয়েছে। SMS-এ পাওয়া কোড লিখে যাচাই করো।');
+  } catch (err) {
+    status('OTP পাঠানো যায়নি: ' + err.message);
+    try { if (verifier) { verifier.clear(); verifier = null; } } catch(e) {}
+  } finally {
+    sendBtn.disabled = false;
+  }
+});
+
+verifyBtn.addEventListener('click', async () => {
+  const code = document.getElementById('otp').value.trim();
+  if (!confirmationResult) { status('আগে OTP পাঠাও।'); return; }
+  if (!/^\d{6}$/.test(code)) { status('৬ সংখ্যার OTP লিখো।'); return; }
+  verifyBtn.disabled = true;
+  try {
+    const result = await confirmationResult.confirm(code);
+    status('ফোন যাচাই সফল। Firebase UID: ' + result.user.uid);
+  } catch (err) {
+    status('OTP যাচাই হয়নি: ' + err.message);
+  } finally {
+    verifyBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
