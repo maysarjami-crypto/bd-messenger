@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#075e54">
 <title>BD Messenger</title>
 <style>
-:root{--green:#075e54;--green2:#128c7e;--bg:#eaf1ef;--ink:#172b28;--muted:#60736f;--line:#dce7e3;--white:#fff;--red:#b42318}
+:root{--green:#075e54;--green2:#128c7e;--bg:#eaf1ef;--ink:#172b28;--muted:#60736f;--line:#dce7e3;--white:#fff;--red:#b42318;--soft:#f5faf8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{background:var(--green);color:#fff;padding:18px 16px;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0002}
+header{background:linear-gradient(120deg,#064e48,#087e70 70%,#16a085);color:#fff;padding:17px 16px;position:sticky;top:0;z-index:3;box-shadow:0 5px 18px #073f3830}
 .head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:21px;margin:0;font-weight:750}.sub{font-size:12px;opacity:.85;margin-top:3px}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:.1px}.sub{font-size:12px;opacity:.9;margin-top:3px}
 main{max-width:760px;margin:18px auto;padding:0 12px 32px}
-.panel{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #153d3510}
+.panel{background:#fff;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 5px 22px #153d350d;border:1px solid #e7efec}
 h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
 label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
 input{width:100%;padding:13px 14px;border:1px solid #cbd8d4;border-radius:11px;font-size:16px;background:#fff;color:var(--ink);outline:none}
 input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #128c7e20}
-button{border:0;border-radius:11px;padding:12px 15px;background:var(--green2);color:white;font-size:14px;font-weight:700;cursor:pointer}
+button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(135deg,var(--green2),#0a7569);color:white;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px #087e7020}
 button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;color:var(--green)}.danger{background:#fff0ef;color:var(--red)}
 .row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
 .hidden{display:none!important}.status{padding:11px 12px;border-radius:10px;background:#eef7f4;color:#24564d;font-size:13px;margin-top:12px;line-height:1.5}
@@ -26,15 +26,16 @@ button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;colo
 .top-actions{display:flex;gap:8px;align-items:center}
 .top-actions button{padding:9px 11px;font-size:12px}
 .chat-layout{display:grid;grid-template-columns: minmax(0,1fr);gap:12px}
-.chat-list{display:flex;flex-direction:column;gap:7px}
+.chat-list{display:flex;flex-direction:column;gap:8px}.chat-search{margin:0 0 12px}.chat-search input{background:#f5f9f7;border-color:#e2ece8;border-radius:14px}.chat-item{position:relative;min-height:68px;align-items:center;flex-direction:row;gap:11px;padding:10px 12px;border-radius:15px;box-shadow:none}.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d6f2e9,#9bd9c7);color:#075e54;font-size:17px;font-weight:800}.chat-copy{min-width:0;display:flex;flex-direction:column;gap:4px;flex:1}.chat-copy strong,.chat-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-copy strong{font-size:14px}.chat-copy small{font-size:12px}.chat-empty{padding:18px 10px;text-align:center;background:#f7faf9;border-radius:14px}
 .chat-item{width:100%;text-align:left;background:#f3f8f6;color:var(--ink);display:flex;flex-direction:column;gap:3px;border:1px solid var(--line)}
+.chat-list .chat-item{flex-direction:row;align-items:center;gap:11px;min-height:68px;padding:10px 12px;border-radius:15px}
 .chat-item small{color:var(--muted);font-weight:400}
 .chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#messages{height:42vh;min-height:240px;max-height:480px;overflow:auto;background:#edf5f2;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.bubble{max-width:84%;padding:10px 12px;border-radius:13px;background:#fff;align-self:flex-start;box-shadow:0 1px 2px #0001;overflow-wrap:anywhere}
-.bubble.mine{background:#d9fdd3;align-self:flex-end}.bubble small{display:block;font-size:10px;color:#667771;margin-top:4px}
-.sendrow{display:flex;gap:8px;margin-top:10px}.sendrow input{flex:1;min-width:0}.sendrow button{flex:0 0 auto}
-footer{text-align:center;color:#71817d;font-size:11px;padding:14px}
+#messages{height:48vh;min-height:260px;max-height:560px;overflow:auto;background:radial-gradient(circle at top,#f8fcfa,#eaf4f0);border:1px solid #e0ebe6;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.bubble{max-width:84%;padding:11px 13px;border-radius:16px 16px 16px 5px;background:#fff;align-self:flex-start;box-shadow:0 2px 6px #173e3510;overflow-wrap:anywhere;line-height:1.5}
+.bubble.mine{background:#d9fdd3;align-self:flex-end;border-radius:16px 16px 5px 16px}.bubble small{display:block;font-size:10px;color:#667771;margin-top:4px}
+.sendrow{display:flex;gap:8px;margin-top:11px}.sendrow input{border-radius:24px;background:#f8fbfa}.sendrow button{border-radius:24px;padding-left:19px;padding-right:19px}.sendrow input{flex:1;min-width:0}.sendrow button{flex:0 0 auto}
+footer{text-align:center;color:#71817d;font-size:11px;padding:18px 10px}#chatListTitle{margin-bottom:12px}.chat-head h2{font-weight:800}
 @media(min-width:650px){.chat-layout{grid-template-columns:260px minmax(0,1fr)}}
 </style>
 </head>
@@ -73,7 +74,7 @@ footer{text-align:center;color:#71817d;font-size:11px;padding:14px}
 </div>
 </div>
 <div class="chat-layout">
-<div class="panel"><h2>চ্যাট তালিকা</h2><div id="chatList" class="chat-list"><p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p></div></div>
+<div class="panel"><h2 id="chatListTitle">চ্যাট তালিকা</h2><div class="chat-search"><input id="chatSearch" type="search" placeholder="চ্যাট খুঁজুন..." aria-label="চ্যাট খুঁজুন"></div><div id="chatList" class="chat-list"><p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p></div></div>
 <div class="panel">
 <div class="chat-head"><h2 id="chatTitle" style="margin:0">কথোপকথন</h2><span id="chatHint" class="muted">একটি চ্যাট বেছে নিন</span></div>
 <div id="messages" style="margin-top:12px"><p class="muted">চ্যাট খুললে এখানে মেসেজ দেখা যাবে।</p></div>
@@ -215,14 +216,23 @@ function listenChats(){
     renderChatList();
   },e=>{$("chatList").innerHTML='<p class="muted">চ্যাট তালিকা লোড হয়নি: '+escapeText(e.message)+'</p>';});
 }
+$("chatSearch").addEventListener("input",renderChatList);
 function renderChatList(){
   const root=$("chatList");root.innerHTML="";
-  if(!chatCache.length){root.innerHTML='<p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p>';return;}
-  chatCache.forEach(c=>{
+  const term=($("chatSearch")?.value||"").trim().toLowerCase();
+  const visible=chatCache.filter(c=>{
     const peer=(c.members||[]).find(x=>x!==currentUser.uid);
     const phone=c.memberPhones?.[peer]||"BD Messenger ব্যবহারকারী";
+    return (phone+" "+(c.lastMessage||"")).toLowerCase().includes(term);
+  });
+  if(!chatCache.length){root.innerHTML='<div class="chat-empty"><p class="muted">এখনো কোনো চ্যাট নেই।<br>নতুন চ্যাট শুরু করুন।</p></div>';return;}
+  if(!visible.length){root.innerHTML='<div class="chat-empty"><p class="muted">এই নামে কোনো চ্যাট পাওয়া যায়নি।</p></div>';return;}
+  visible.forEach(c=>{
+    const peer=(c.members||[]).find(x=>x!==currentUser.uid);
+    const phone=c.memberPhones?.[peer]||"BD Messenger ব্যবহারকারী";
+    const initial=phone.replace(/\D/g,"").slice(-1)||"B";
     const b=document.createElement("button");b.className="chat-item";
-    b.innerHTML="<strong>"+escapeText(phone)+"</strong><small>"+escapeText(c.lastMessage||"কথোপকথন খুলুন")+"</small>";
+    b.innerHTML='<span class="avatar">'+escapeText(initial)+'</span><span class="chat-copy"><strong>'+escapeText(phone)+'</strong><small>'+escapeText(c.lastMessage||"কথোপকথন খুলুন")+'</small></span>';
     b.addEventListener("click",()=>openChat(c.id,c));root.appendChild(b);
   });
 }
