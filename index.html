@@ -2,77 +2,93 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
 <title>BD Messenger</title>
 <style>
-:root{--green:#075e54;--green2:#128c7e;--bg:#eaf1ef;--ink:#172b27}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink)}
-header{background:var(--green);color:white;padding:16px 18px;font-size:22px;font-weight:700}
-main{max-width:760px;margin:18px auto;padding:0 12px}
-.panel{background:white;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px #0000000d}
-h2{font-size:19px;margin:0 0 12px;color:var(--green)}
-p{line-height:1.5;color:#52645f}
-input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;font-size:16px}
-input{border:1px solid #cbd8d4;background:#fff}
-button{border:0;background:var(--green);color:white;font-weight:700}
-button.secondary{background:#e2efeb;color:var(--green)}
-button:disabled{opacity:.55}
-.small{font-size:13px;color:#667873}
-#app{display:none}
-#chatList button{text-align:left;background:#f0f6f4;color:var(--ink);font-weight:600}
-#messages{height:42vh;min-height:230px;overflow:auto;background:#f4f8f6;border-radius:12px;padding:10px}
-.msg{max-width:85%;padding:10px 12px;border-radius:13px;margin:7px 0;background:white;overflow-wrap:anywhere}
-.msg.mine{margin-left:auto;background:#d8f5df}
-#composer{display:flex;gap:7px}#composer input{flex:1;min-width:0}#composer button{width:90px}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-.hidden{display:none!important}
-#status{padding:10px;border-radius:10px;background:#eef6f3;color:var(--green);font-size:14px}
+:root{--green:#075e54;--green2:#128c7e;--bg:#eaf1ef;--ink:#172b28;--muted:#60736f;--line:#dce7e3;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--green);color:#fff;padding:18px 16px;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0002}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:21px;margin:0;font-weight:750}.sub{font-size:12px;opacity:.85;margin-top:3px}
+main{max-width:760px;margin:18px auto;padding:0 12px 32px}
+.panel{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #153d3510}
+h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+input{width:100%;padding:13px 14px;border:1px solid #cbd8d4;border-radius:11px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #128c7e20}
+button{border:0;border-radius:11px;padding:12px 15px;background:var(--green2);color:white;font-size:14px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;color:var(--green)}.danger{background:#fff0ef;color:var(--red)}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
+.hidden{display:none!important}.status{padding:11px 12px;border-radius:10px;background:#eef7f4;color:#24564d;font-size:13px;margin-top:12px;line-height:1.5}
+.status.error{background:#fff1f0;color:#9b261f}.status.warn{background:#fff7e6;color:#79520b}
+#recaptcha-container{margin-top:10px;overflow:hidden}
+.top-actions{display:flex;gap:8px;align-items:center}
+.top-actions button{padding:9px 11px;font-size:12px}
+.chat-layout{display:grid;grid-template-columns: minmax(0,1fr);gap:12px}
+.chat-list{display:flex;flex-direction:column;gap:7px}
+.chat-item{width:100%;text-align:left;background:#f3f8f6;color:var(--ink);display:flex;flex-direction:column;gap:3px;border:1px solid var(--line)}
+.chat-item small{color:var(--muted);font-weight:400}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#messages{height:42vh;min-height:240px;max-height:480px;overflow:auto;background:#edf5f2;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:84%;padding:10px 12px;border-radius:13px;background:#fff;align-self:flex-start;box-shadow:0 1px 2px #0001;overflow-wrap:anywhere}
+.bubble.mine{background:#d9fdd3;align-self:flex-end}.bubble small{display:block;font-size:10px;color:#667771;margin-top:4px}
+.sendrow{display:flex;gap:8px;margin-top:10px}.sendrow input{flex:1;min-width:0}.sendrow button{flex:0 0 auto}
+footer{text-align:center;color:#71817d;font-size:11px;padding:14px}
+@media(min-width:650px){.chat-layout{grid-template-columns:260px minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header>💬 BD Messenger</header>
+<header><div class="head"><div><h1>BD Messenger</h1><div class="sub">সহজে কথা বলুন, সংযুক্ত থাকুন</div></div><div class="top-actions"><button id="logoutBtn" class="secondary hidden">লগআউট</button></div></div></header>
 <main>
-<section id="auth" class="panel">
-<h2>ফোন নম্বর দিয়ে প্রবেশ</h2>
-<p>দেশের কোডসহ নম্বর লিখুন। বাংলাদেশি নম্বরের উদাহরণ: +8801XXXXXXXXX</p>
-<input id="phone" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
-<button id="sendCode">OTP পাঠান</button>
-<div id="captcha-container"></div>
-<input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="SMS-এ পাওয়া OTP">
-<button id="verifyCode" class="secondary">OTP যাচাই করুন</button>
-<div id="profileSetup" class="hidden">
-<input id="displayName" placeholder="আপনার নাম">
-<button id="saveProfile">নাম সংরক্ষণ করুন</button>
-</div>
-<div id="status" role="status">প্রস্তুত। ফোন নম্বর দিয়ে শুরু করুন।</div>
-<p class="small">নিরাপত্তা: OTP কাউকে দেবেন না। Firebase Phone Authentication ও SMS কোটা/বিলিংয়ের ওপর OTP পাঠানো নির্ভর করে।</p>
+<section id="loginPanel" class="panel">
+<h2>মোবাইল নম্বর দিয়ে সাইন ইন</h2>
+<p class="muted">দেশের কোডসহ নম্বর লিখুন। বাংলাদেশি নম্বরের উদাহরণ: +8801XXXXXXXXX</p>
+<label for="phone">মোবাইল নম্বর</label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+8801XXXXXXXXX">
+<div id="recaptcha-container"></div>
+<div class="row" style="margin-top:12px"><button id="sendOtpBtn">OTP পাঠান</button></div>
+<label for="otp">OTP কোড</label>
+<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="SMS-এ পাওয়া কোড">
+<div style="margin-top:12px"><button id="verifyOtpBtn" disabled>OTP যাচাই করে প্রবেশ করুন</button></div>
+<div id="loginStatus" class="status">প্রস্তুত। প্রথমে মোবাইল নম্বর লিখে OTP পাঠান।</div>
 </section>
 
-<section id="app" class="panel">
-<div class="row">
-<div><h2 id="welcome">আপনার চ্যাট</h2></div>
-<button id="logout" class="secondary" style="max-width:110px">লগআউট</button>
-</div>
-<h2>নতুন চ্যাট</h2>
-<input id="contactPhone" type="tel" placeholder="বন্ধুর নম্বর: +8801XXXXXXXXX">
-<button id="startChat">নম্বর দিয়ে চ্যাট খুঁজুন</button>
-<div id="chatList"></div>
-<hr style="border:0;border-top:1px solid #e5eeeb;margin:16px 0">
-<h2 id="chatTitle">একটি চ্যাট বেছে নিন</h2>
-<div id="messages"></div>
-<div id="composer">
-<input id="messageText" placeholder="মেসেজ লিখুন..." autocomplete="off">
-<button id="sendMessage">পাঠান</button>
-</div>
-<div id="chatStatus" class="small"></div>
+<section id="profilePanel" class="panel hidden">
+<h2>আপনার প্রোফাইল তৈরি করুন</h2>
+<p class="muted">অন্যরা আপনাকে যে নামে চিনবে, সেই নাম লিখুন।</p>
+<label for="displayName">আপনার নাম</label>
+<input id="displayName" maxlength="40" placeholder="আপনার নাম">
+<div style="margin-top:12px"><button id="saveProfileBtn">প্রোফাইল সংরক্ষণ</button></div>
+<div id="profileStatus" class="status">আপনার নাম লিখে সংরক্ষণ করুন।</div>
 </section>
+
+<section id="appPanel" class="hidden">
+<div class="panel">
+<div class="chat-head"><div><h2 style="margin:0">আপনার চ্যাট</h2><div id="welcome" class="muted"></div></div><button id="newChatBtn">নতুন চ্যাট</button></div>
+<div id="newChatArea" class="hidden" style="margin-top:14px">
+<label for="contactPhone">যার সঙ্গে কথা বলবেন তার মোবাইল নম্বর</label>
+<div class="row"><input id="contactPhone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX"><button id="startChatBtn">খুঁজুন</button></div>
+<div id="newChatStatus" class="status">শুধু BD Messenger-এ নিবন্ধিত নম্বরের সঙ্গে চ্যাট শুরু করা যাবে।</div>
+</div>
+</div>
+<div class="chat-layout">
+<div class="panel"><h2>চ্যাট তালিকা</h2><div id="chatList" class="chat-list"><p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p></div></div>
+<div class="panel">
+<div class="chat-head"><h2 id="chatTitle" style="margin:0">কথোপকথন</h2><span id="chatHint" class="muted">একটি চ্যাট বেছে নিন</span></div>
+<div id="messages" style="margin-top:12px"><p class="muted">চ্যাট খুললে এখানে মেসেজ দেখা যাবে।</p></div>
+<div class="sendrow"><input id="messageInput" maxlength="5000" placeholder="মেসেজ লিখুন..." disabled><button id="sendBtn" disabled>পাঠান</button></div>
+<div id="chatStatus" class="muted" style="margin-top:8px"></div>
+</div>
+</div>
+</section>
+<footer>BD Messenger • প্রাথমিক সংস্করণ: ফোন OTP ও ব্যক্তিগত টেক্সট চ্যাট</footer>
 </main>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, where, getDocs, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBI9IxqsQ3I4W2CpTN4jWNDgtdcJum_2Jg",
@@ -83,142 +99,168 @@ const firebaseConfig = {
   appId: "1:923198180409:web:02b0e565dfb07390a291e8"
 };
 
-const $ = id => document.getElementById(id);
-const status = (s) => $("status").textContent = s;
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-let confirmation = null, captcha = null, currentUser = null, activeChat = null, stopMessages = null, stopChats = null;
+const $ = id => document.getElementById(id);
+let confirmation = null, verifier = null, currentUser = null, currentProfile = null;
+let stopChats = null, stopMessages = null, activeChat = null, chatCache = [];
 
-function normalizePhone(v){
-  let s = v.replace(/[^\d+]/g,"");
-  if(s.startsWith("01") && s.length===11) s = "+88"+s;
-  if(s.startsWith("8801")) s = "+"+s;
-  return /^\+8801[3-9]\d{8}$/.test(s) ? s : null;
+function status(id, msg, type="") { const el=$(id); el.textContent=msg; el.className="status"+(type?" "+type:""); }
+function normalizePhone(value) {
+  let p=value.trim().replace(/[()\s-]/g,"");
+  if(/^01\d{9}$/.test(p)) p="+88"+p;
+  if(/^8801\d{9}$/.test(p)) p="+"+p;
+  return /^\+8801\d{9}$/.test(p) ? p : null;
 }
-function ensureCaptcha(){
-  if(!captcha){
-    captcha = new RecaptchaVerifier(auth, "captcha-container", {size:"normal"});
-  }
-  return captcha;
+function show(which) {
+  $("loginPanel").classList.toggle("hidden",which!=="login");
+  $("profilePanel").classList.toggle("hidden",which!=="profile");
+  $("appPanel").classList.toggle("hidden",which!=="app");
+  $("logoutBtn").classList.toggle("hidden",which==="login");
 }
-$("sendCode").onclick = async () => {
-  const phone = normalizePhone($("phone").value.trim());
-  if(!phone){status("সঠিক বাংলাদেশি নম্বর দিন, যেমন +8801XXXXXXXXX");return;}
-  $("sendCode").disabled = true;
+function escapeText(s) { return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+async function setupRecaptcha() {
+  if(verifier) return;
+  verifier = new RecaptchaVerifier(auth, "recaptcha-container", { size:"normal" });
+  await verifier.render();
+}
+$("sendOtpBtn").addEventListener("click", async()=>{
+  const phone=normalizePhone($("phone").value);
+  if(!phone){status("loginStatus","সঠিক বাংলাদেশি নম্বর লিখুন। উদাহরণ: +8801XXXXXXXXX","error");return;}
+  $("sendOtpBtn").disabled=true;
   try{
-    confirmation = await signInWithPhoneNumber(auth, phone, ensureCaptcha());
-    status("OTP পাঠানো হয়েছে। SMS থেকে কোড লিখুন।");
+    await setupRecaptcha();
+    confirmation=await signInWithPhoneNumber(auth,phone,verifier);
+    status("loginStatus","OTP পাঠানোর অনুরোধ সফল হয়েছে। SMS এলে কোড লিখে যাচাই করুন।");
+    $("verifyOtpBtn").disabled=false;
   }catch(e){
-    status("OTP পাঠানো যায়নি: "+(e.code || e.message)+"। Firebase Phone Auth, অনুমোদিত domain, SMS quota ও billing পরীক্ষা করতে হবে।");
-    try{if(captcha) await captcha.clear();}catch(_){}
-    captcha = null;
-  }finally{$("sendCode").disabled=false;}
-};
-$("verifyCode").onclick = async () => {
-  if(!confirmation){status("আগে OTP পাঠান।");return;}
-  try{
-    await confirmation.confirm($("otp").value.trim());
-    status("নম্বর যাচাই হয়েছে।");
-  }catch(e){status("OTP যাচাই হয়নি: "+(e.code || e.message));}
-};
-$("saveProfile").onclick = async () => {
-  if(!currentUser) return;
-  const name = $("displayName").value.trim();
-  if(!name){status("আপনার নাম লিখুন।");return;}
-  try{
-    await setDoc(doc(db,"users",currentUser.uid),{
-      uid:currentUser.uid, phone:currentUser.phoneNumber, displayName:name,
-      createdAt:serverTimestamp()
-    },{merge:true});
-    await setDoc(doc(db,"phoneIndex",currentUser.phoneNumber),{
-      uid:currentUser.uid, phone:currentUser.phoneNumber, displayName:name
-    });
-    $("profileSetup").classList.add("hidden");
-    status("প্রোফাইল সংরক্ষণ হয়েছে।");
-    showApp();
-  }catch(e){status("প্রোফাইল সংরক্ষণ হয়নি: "+(e.code || e.message));}
-};
-function showApp(){
-  $("auth").style.display="none";$("app").style.display="block";
-  $("welcome").textContent="স্বাগতম, "+(currentUser.displayName || currentUser.phoneNumber);
-  watchChats();
-}
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-  if(!user){$("auth").style.display="block";$("app").style.display="none";return;}
-  try{
-    const snap = await getDoc(doc(db,"users",user.uid));
-    if(!snap.exists() || !snap.data().displayName){
-      $("profileSetup").classList.remove("hidden");
-      status("আপনার অ্যাকাউন্ট যাচাই হয়েছে। নাম লিখে প্রোফাইল তৈরি করুন।");
-    }else{currentUser.displayName=snap.data().displayName;showApp();}
-  }catch(e){status("ডেটাবেসে সংযোগ হয়নি: "+(e.code || e.message));}
+    console.error(e);
+    status("loginStatus",friendlyError(e),"error");
+    if(verifier){try{verifier.clear();}catch{} verifier=null;}
+  }finally{$("sendOtpBtn").disabled=false;}
 });
-$("logout").onclick = () => signOut(auth);
-function chatId(a,b){return [a,b].sort().join("_");}
-$("startChat").onclick = async () => {
-  if(!currentUser)return;
-  const phone=normalizePhone($("contactPhone").value.trim());
-  if(!phone){$("chatStatus").textContent="সঠিক নম্বর লিখুন।";return;}
+$("verifyOtpBtn").addEventListener("click",async()=>{
+  const code=$("otp").value.trim();
+  if(!confirmation||!code){status("loginStatus","আগে OTP পাঠান, তারপর SMS-এর কোড লিখুন।","error");return;}
+  $("verifyOtpBtn").disabled=true;
+  try{await confirmation.confirm(code);status("loginStatus","যাচাই সম্পন্ন।");}
+  catch(e){status("loginStatus",friendlyError(e),"error");$("verifyOtpBtn").disabled=false;}
+});
+function friendlyError(e){
+  const c=e?.code||"";
+  if(c.includes("billing-not-enabled")) return "Firebase-এ SMS পাঠানোর জন্য Billing সক্রিয় নেই (billing-not-enabled)। কোনো পেইড সেবা চালু না করে OTP পাঠানো সম্ভব নাও হতে পারে।";
+  if(c.includes("too-many-requests")) return "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+  if(c.includes("invalid-phone-number")) return "মোবাইল নম্বরটি সঠিক নয়। +880 দিয়ে লিখুন।";
+  if(c.includes("captcha")) return "নিরাপত্তা যাচাই সম্পন্ন হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।";
+  if(c.includes("unauthorized-domain")) return "এই ওয়েবসাইট Firebase-এর অনুমোদিত ডোমেইনে নেই। Firebase Authentication-এর Authorized domains পরীক্ষা করতে হবে।";
+  return "কাজটি সম্পন্ন হয়নি: "+(e?.message||c||"অজানা সমস্যা");
+}
+
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(stopChats){stopChats();stopChats=null;}
+  if(stopMessages){stopMessages();stopMessages=null;}
+  activeChat=null;currentProfile=null;
+  if(!user){show("login");return;}
   try{
-    const result=await getDoc(doc(db,"phoneIndex",phone));
-    if(!result.exists()){$("chatStatus").textContent="এই নম্বরে কোনো নিবন্ধিত BD Messenger ব্যবহারকারী পাওয়া যায়নি।";return;}
-    const other=result.data();
-    if(other.uid===currentUser.uid){$("chatStatus").textContent="নিজের সঙ্গে চ্যাট শুরু করা যাবে না।";return;}
-    const id=chatId(currentUser.uid,other.uid);
-    await setDoc(doc(db,"chats",id),{
-      members:[currentUser.uid,other.uid],
-      memberNames:{[currentUser.uid]:currentUser.displayName || currentUser.phoneNumber,[other.uid]:other.displayName || other.phone},
-      updatedAt:serverTimestamp(),lastMessage:""
-    },{merge:true});
-    openChat(id,other.displayName || other.phone);
-  }catch(e){$("chatStatus").textContent="চ্যাট খোলা যায়নি: "+(e.code || e.message);}
-};
-function watchChats(){
+    const ref=doc(db,"users",user.uid), snap=await getDoc(ref);
+    if(!snap.exists()){show("profile");$("displayName").value="";return;}
+    currentProfile=snap.data();
+    await setDoc(doc(db,"phoneIndex",user.phoneNumber),{uid:user.uid,phone:user.phoneNumber},{merge:true});
+    show("app");$("welcome").textContent="স্বাগতম, "+(currentProfile.name||"ব্যবহারকারী");
+    listenChats();
+  }catch(e){console.error(e);show("profile");status("profileStatus","প্রোফাইল পড়তে সমস্যা হয়েছে: "+(e.message||e),"error");}
+});
+$("saveProfileBtn").addEventListener("click",async()=>{
+  const name=$("displayName").value.trim();
+  if(!name){status("profileStatus","আপনার নাম লিখুন।","error");return;}
+  if(!currentUser)return;
+  $("saveProfileBtn").disabled=true;
+  try{
+    const data={uid:currentUser.uid,phone:currentUser.phoneNumber,name,createdAt:serverTimestamp()};
+    await setDoc(doc(db,"users",currentUser.uid),data,{merge:true});
+    await setDoc(doc(db,"phoneIndex",currentUser.phoneNumber),{uid:currentUser.uid,phone:currentUser.phoneNumber},{merge:true});
+    currentProfile=data;show("app");$("welcome").textContent="স্বাগতম, "+name;listenChats();
+  }catch(e){status("profileStatus","সংরক্ষণ হয়নি: "+(e.message||e),"error");}
+  finally{$("saveProfileBtn").disabled=false;}
+});
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(e){alert(friendlyError(e));}});
+$("newChatBtn").addEventListener("click",()=>$("newChatArea").classList.toggle("hidden"));
+$("startChatBtn").addEventListener("click",async()=>{
+  const phone=normalizePhone($("contactPhone").value);
+  if(!phone){status("newChatStatus","সঠিক নম্বর লিখুন। উদাহরণ: +8801XXXXXXXXX","error");return;}
+  if(phone===currentUser.phoneNumber){status("newChatStatus","নিজের নম্বরে চ্যাট শুরু করা যাবে না।","error");return;}
+  $("startChatBtn").disabled=true;
+  try{
+    const indexSnap=await getDoc(doc(db,"phoneIndex",phone));
+    if(!indexSnap.exists()){status("newChatStatus","এই নম্বরটি এখনো BD Messenger-এ নিবন্ধিত নয়।","error");return;}
+    const peerUid=indexSnap.data().uid;
+    if(!peerUid||peerUid===currentUser.uid){status("newChatStatus","এই নম্বরের সঙ্গে চ্যাট শুরু করা যাচ্ছে না।","error");return;}
+    const members=[currentUser.uid,peerUid].sort();
+    const existing=chatCache.find(c=>Array.isArray(c.members)&&c.members.length===2&&c.members.includes(currentUser.uid)&&c.members.includes(peerUid));
+    if(existing){openChat(existing.id,existing);status("newChatStatus","আগের চ্যাটটি খোলা হয়েছে।");return;}
+    const created=await addDoc(collection(db,"chats"),{members,memberPhones:{[currentUser.uid]:currentUser.phoneNumber,[peerUid]:phone},createdAt:serverTimestamp(),lastMessage:""});
+    status("newChatStatus","নতুন চ্যাট তৈরি হয়েছে।");$("contactPhone").value="";$("newChatArea").classList.add("hidden");
+    openChat(created.id,{members,memberPhones:{[currentUser.uid]:currentUser.phoneNumber,[peerUid]:phone}});
+  }catch(e){console.error(e);status("newChatStatus","চ্যাট শুরু হয়নি: "+(e.message||e),"error");}
+  finally{$("startChatBtn").disabled=false;}
+});
+function listenChats(){
   if(stopChats)stopChats();
   const q=query(collection(db,"chats"),where("members","array-contains",currentUser.uid));
   stopChats=onSnapshot(q,snap=>{
-    $("chatList").innerHTML="";
-    snap.forEach(d=>{
-      const data=d.data();
-      const other=(data.members||[]).find(x=>x!==currentUser.uid);
-      const name=data.memberNames?.[other] || "চ্যাট";
-      const b=document.createElement("button");b.textContent=name+" — "+(data.lastMessage||"নতুন চ্যাট");
-      b.onclick=()=>openChat(d.id,name);$("chatList").appendChild(b);
-    });
-  },e=>$("chatStatus").textContent="চ্যাট তালিকা লোড হয়নি: "+(e.code||e.message));
+    chatCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderChatList();
+  },e=>{$("chatList").innerHTML='<p class="muted">চ্যাট তালিকা লোড হয়নি: '+escapeText(e.message)+'</p>';});
 }
-function openChat(id,name){
-  activeChat=id;$("chatTitle").textContent=name;$("messages").innerHTML="";
+function renderChatList(){
+  const root=$("chatList");root.innerHTML="";
+  if(!chatCache.length){root.innerHTML='<p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p>';return;}
+  chatCache.forEach(c=>{
+    const peer=(c.members||[]).find(x=>x!==currentUser.uid);
+    const phone=c.memberPhones?.[peer]||"BD Messenger ব্যবহারকারী";
+    const b=document.createElement("button");b.className="chat-item";
+    b.innerHTML="<strong>"+escapeText(phone)+"</strong><small>"+escapeText(c.lastMessage||"কথোপকথন খুলুন")+"</small>";
+    b.addEventListener("click",()=>openChat(c.id,c));root.appendChild(b);
+  });
+}
+function openChat(id,data){
+  activeChat={id,...data};
+  const peer=(data.members||[]).find(x=>x!==currentUser.uid);
+  $("chatTitle").textContent=data.memberPhones?.[peer]||"চ্যাট";
+  $("chatHint").textContent="ব্যক্তিগত চ্যাট";
+  $("messageInput").disabled=false;$("sendBtn").disabled=false;
   if(stopMessages)stopMessages();
   const q=query(collection(db,"chats",id,"messages"),orderBy("createdAt","asc"));
   stopMessages=onSnapshot(q,snap=>{
-    $("messages").innerHTML="";
+    const root=$("messages");root.innerHTML="";
     snap.forEach(d=>{
-      const m=d.data(),el=document.createElement("div");
-      el.className="msg"+(m.senderId===currentUser.uid?" mine":"");
-      el.textContent=m.text || ""; $("messages").appendChild(el);
+      const m=d.data(),div=document.createElement("div");
+      div.className="bubble"+(m.senderId===currentUser.uid?" mine":"");
+      const time=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";
+      div.innerHTML=escapeText(m.text)+"<small>"+(m.senderId===currentUser.uid?"আপনি":"অপর পক্ষ")+" · "+escapeText(time)+"</small>";
+      root.appendChild(div);
     });
-    $("messages").scrollTop=$("messages").scrollHeight;
-  },e=>$("chatStatus").textContent="মেসেজ লোড হয়নি: "+(e.code||e.message));
+    if(!snap.size)root.innerHTML='<p class="muted">এখানে প্রথম মেসেজটি পাঠান।</p>';
+    root.scrollTop=root.scrollHeight;
+  },e=>{$("chatStatus").textContent="মেসেজ লোড হয়নি: "+e.message;});
 }
-async function send(){
-  const text=$("messageText").value.trim();
-  if(!activeChat || !text || !currentUser)return;
-  $("sendMessage").disabled=true;
+async function sendMessage(){
+  const text=$("messageInput").value.trim();
+  if(!text||!activeChat)return;
+  $("sendBtn").disabled=true;
   try{
-    await addDoc(collection(db,"chats",activeChat,"messages"),{
-      text,senderId:currentUser.uid,createdAt:serverTimestamp()
-    });
-    await setDoc(doc(db,"chats",activeChat),{lastMessage:text,updatedAt:serverTimestamp()},{merge:true});
-    $("messageText").value="";
-    $("chatStatus").textContent="";
-  }catch(e){$("chatStatus").textContent="মেসেজ পাঠানো যায়নি: "+(e.code||e.message);}
-  finally{$("sendMessage").disabled=false;}
+    await addDoc(collection(db,"chats",activeChat.id,"messages"),{senderId:currentUser.uid,text,createdAt:serverTimestamp()});
+    const chatRef=doc(db,"chats",activeChat.id);
+    await setDoc(chatRef,{lastMessage:text,lastMessageAt:serverTimestamp()},{merge:true});
+    $("messageInput").value="";$("chatStatus").textContent="";
+  }catch(e){$("chatStatus").textContent="মেসেজ পাঠানো যায়নি: "+e.message;}
+  finally{$("sendBtn").disabled=false;}
 }
-$("sendMessage").onclick=send;
-$("messageText").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+$("sendBtn").addEventListener("click",sendMessage);
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
 </script>
 </body>
 </html>
