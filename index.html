@@ -34,6 +34,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;colo
 #imagePreview{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px;background:#f3f8f6;border-radius:12px}#imagePreview img{width:68px;height:68px;object-fit:cover;border-radius:9px}#audioPreview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px;background:#f3f8f6;border-radius:12px}#audioPreview audio{width:100%;max-width:260px}
 .call-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.call-actions button{padding:9px 11px;font-size:12px}.call-layer{position:fixed;inset:0;z-index:20;background:#102a26b8;display:flex;align-items:center;justify-content:center;padding:16px}.call-card{width:min(100%,480px);background:#fff;border-radius:20px;padding:18px;box-shadow:0 15px 50px #0004}.call-videos{display:grid;gap:8px;margin:12px 0}.call-videos video{width:100%;max-height:260px;object-fit:cover;background:#102a26;border-radius:13px}.call-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.call-controls button{min-width:105px}.call-note{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0}footer{text-align:center;color:#71817d;font-size:11px;padding:18px 10px}#chatListTitle{margin-bottom:12px}.chat-head h2{font-weight:800}
 .profile-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.profile-photo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#d6f2e9,#9bd9c7);display:grid;place-items:center;color:#075e54;font-size:27px;font-weight:800;border:3px solid #e1f2ec}.profile-photo img{width:100%;height:100%;object-fit:cover}.profile-actions{flex:1;min-width:180px}.profile-actions input{font-size:14px;padding:10px}.profile-actions button{margin-top:9px}
+.group-create{margin-top:12px;padding:12px;background:#f5faf8;border:1px solid #e2ece8;border-radius:14px}.group-create textarea{width:100%;min-height:92px;padding:12px;border:1px solid #cbd8d4;border-radius:11px;font:inherit;font-size:14px;resize:vertical}.group-badge{font-size:19px}.group-sender{font-size:11px;font-weight:800;color:#087e70;margin-bottom:4px}
 @media(min-width:650px){.chat-layout{grid-template-columns:260px minmax(0,1fr)}}
 </style>
 </head>
@@ -43,9 +44,11 @@ button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;colo
 <section id="loginPanel" class="panel"><h2>মোবাইল নম্বর দিয়ে সাইন ইন</h2><p class="muted">দেশের কোডসহ নম্বর লিখুন। বাংলাদেশি নম্বরের উদাহরণ: +8801XXXXXXXXX</p><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+8801XXXXXXXXX"><div id="recaptcha-container"></div><div class="row" style="margin-top:12px"><button id="sendOtpBtn">OTP পাঠান</button></div><label for="otp">OTP কোড</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="SMS-এ পাওয়া কোড"><div style="margin-top:12px"><button id="verifyOtpBtn" disabled>OTP যাচাই করে প্রবেশ করুন</button></div><div id="loginStatus" class="status">প্রস্তুত। প্রথমে মোবাইল নম্বর লিখে OTP পাঠান।</div></section>
 <section id="profilePanel" class="panel hidden"><h2>আপনার প্রোফাইল তৈরি করুন</h2><p class="muted">অন্যরা আপনাকে যে নামে চিনবে, সেই নাম লিখুন।</p><label for="displayName">আপনার নাম</label><input id="displayName" maxlength="40" placeholder="আপনার নাম"><div style="margin-top:12px"><button id="saveProfileBtn">প্রোফাইল সংরক্ষণ</button></div><div id="profileStatus" class="status">আপনার নাম লিখে সংরক্ষণ করুন।</div></section>
 <section id="appPanel" class="hidden">
-<div class="panel"><div class="chat-head"><div><h2 style="margin:0">আপনার চ্যাট</h2><div id="welcome" class="muted"></div></div><button id="newChatBtn">নতুন চ্যাট</button></div>
+<div class="panel"><div class="chat-head"><div><h2 style="margin:0">আপনার চ্যাট</h2><div id="welcome" class="muted"></div></div><div class="top-actions"><button id="newChatBtn">নতুন চ্যাট</button><button id="newGroupBtn" class="secondary">👥 গ্রুপ তৈরি</button></div></div>
 <div style="margin-top:15px;border-top:1px solid #e7efec;padding-top:13px"><div class="profile-tools"><div id="myPhotoPreview" class="profile-photo">BD</div><div class="profile-actions"><strong style="font-size:14px">আপনার প্রোফাইল ছবি</strong><div class="muted">ছবি নির্বাচন করে সংরক্ষণ করুন।</div><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"><button id="savePhotoBtn">ছবি সংরক্ষণ</button></div></div><div id="photoStatus" class="muted" style="margin-top:9px">ছবি এখনো নির্বাচন করা হয়নি।</div></div>
-<div id="newChatArea" class="hidden" style="margin-top:14px"><label for="contactPhone">যার সঙ্গে কথা বলবেন তার মোবাইল নম্বর</label><div class="row"><input id="contactPhone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX"><button id="startChatBtn">খুঁজুন</button></div><div id="newChatStatus" class="status">শুধু BD Messenger-এ নিবন্ধিত নম্বরের সঙ্গে চ্যাট শুরু করা যাবে।</div></div></div>
+<div id="newChatArea" class="hidden" style="margin-top:14px"><label for="contactPhone">যার সঙ্গে কথা বলবেন তার মোবাইল নম্বর</label><div class="row"><input id="contactPhone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX"><button id="startChatBtn">খুঁজুন</button></div><div id="newChatStatus" class="status">শুধু BD Messenger-এ নিবন্ধিত নম্বরের সঙ্গে চ্যাট শুরু করা যাবে।</div></div><div id="newGroupArea" class="group-create hidden"><label for="groupName">গ্রুপের নাম</label><input id="groupName" maxlength="40" placeholder="যেমন: বন্ধুরা"><label for="groupPhones">সদস্যদের মোবাইল নম্বর</label><textarea id="groupPhones" placeholder="প্রতি লাইনে একটি নম্বর লিখুন
++8801XXXXXXXXX
++8801XXXXXXXXX"></textarea><p class="muted">আপনার নম্বর নিজে থেকেই যুক্ত হবে। অন্তত ২ জন অন্য সদস্য দিন; সর্বোচ্চ ১৯ জন অন্য সদস্য।</p><button id="createGroupBtn">গ্রুপ তৈরি করুন</button><div id="groupStatus" class="status">শুধু BD Messenger-এ নিবন্ধিত নম্বর যোগ করা যাবে।</div></div></div>
 <div class="chat-layout"><div class="panel"><h2 id="chatListTitle">চ্যাট তালিকা</h2><div class="chat-search"><input id="chatSearch" type="search" placeholder="চ্যাট খুঁজুন..." aria-label="চ্যাট খুঁজুন"></div><div id="chatList" class="chat-list"><p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p></div></div><div class="panel"><div class="chat-head"><div><h2 id="chatTitle" style="margin:0">কথোপকথন</h2><span id="chatHint" class="muted">একটি চ্যাট বেছে নিন</span></div><div class="call-actions"><button id="audioCallBtn" class="secondary" disabled>📞 অডিও</button><button id="videoCallBtn" disabled>📹 ভিডিও</button></div></div><div id="messages" style="margin-top:12px"><p class="muted">চ্যাট খুললে এখানে মেসেজ দেখা যাবে।</p></div>
 <div class="sendrow"><button id="chooseImageBtn" class="secondary" disabled>ছবি</button><input id="messageInput" maxlength="5000" placeholder="মেসেজ লিখুন..." disabled><button id="sendBtn" disabled>পাঠান</button></div>
 <input id="chatImageFile" class="hidden" type="file" accept="image/jpeg,image/png,image/webp">
@@ -110,15 +113,60 @@ $("saveProfileBtn").addEventListener("click",async()=>{const name=$("displayName
 $("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(e){alert(friendlyError(e));}});
 $("newChatBtn").addEventListener("click",()=>$("newChatArea").classList.toggle("hidden"));
 $("startChatBtn").addEventListener("click",async()=>{const phone=normalizePhone($("contactPhone").value);if(!phone){status("newChatStatus","সঠিক নম্বর লিখুন। উদাহরণ: +8801XXXXXXXXX","error");return;}if(phone===currentUser.phoneNumber){status("newChatStatus","নিজের নম্বরে চ্যাট শুরু করা যাবে না।","error");return;}$("startChatBtn").disabled=true;try{const indexSnap=await getDoc(doc(db,"phoneIndex",phone));if(!indexSnap.exists()){status("newChatStatus","এই নম্বরটি এখনো BD Messenger-এ নিবন্ধিত নয়।","error");return;}const peerUid=indexSnap.data().uid;if(!peerUid||peerUid===currentUser.uid){status("newChatStatus","এই নম্বরের সঙ্গে চ্যাট শুরু করা যাচ্ছে না।","error");return;}const members=[currentUser.uid,peerUid].sort();const chatId=members.join("_");const chatData={members,memberPhones:{[currentUser.uid]:currentUser.phoneNumber,[peerUid]:phone},createdAt:serverTimestamp(),lastMessage:""};await setDoc(doc(db,"chats",chatId),chatData,{merge:true});status("newChatStatus","একই ব্যক্তিগত চ্যাট খোলা হয়েছে।");$("contactPhone").value="";$("newChatArea").classList.add("hidden");openChat(chatId,{...chatData});}catch(e){console.error(e);status("newChatStatus","চ্যাট শুরু হয়নি: "+(e.message||e),"error");}finally{$("startChatBtn").disabled=false;}});
+$("newGroupBtn").addEventListener("click",()=>{$("newGroupArea").classList.toggle("hidden");$("newChatArea").classList.add("hidden");});
+$("createGroupBtn").addEventListener("click",async()=>{
+ const name=$("groupName").value.trim();
+ if(!name){status("groupStatus","গ্রুপের একটি নাম লিখুন।","error");return;}
+ const raw=$("groupPhones").value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+ const phones=[...new Set(raw.map(normalizePhone))];
+ if(phones.some(x=>!x)){status("groupStatus","কোনো একটি নম্বর সঠিক নয়। +880 দিয়ে নম্বর লিখুন।","error");return;}
+ const otherPhones=[...new Set(phones)].filter(x=>x!==currentUser.phoneNumber);
+ if(otherPhones.length<2){status("groupStatus","গ্রুপে আপনিসহ অন্তত ৩ জন থাকতে হবে। আরও ২ জনের নম্বর দিন।","error");return;}
+ if(otherPhones.length>19){status("groupStatus","একটি গ্রুপে সর্বোচ্চ ২০ জন রাখা যাবে।","error");return;}
+ $("createGroupBtn").disabled=true;
+ try{
+  const members=[currentUser.uid],memberPhones={[currentUser.uid]:currentUser.phoneNumber};
+  for(const phone of otherPhones){const ix=await getDoc(doc(db,"phoneIndex",phone));if(!ix.exists()||!ix.data().uid){throw new Error(phone+" নম্বরটি BD Messenger-এ নিবন্ধিত নয়।");}const uid=ix.data().uid;if(!members.includes(uid)){members.push(uid);memberPhones[uid]=phone;}}
+  if(members.length<3){throw new Error("অন্তত ২ জন অন্য সদস্য নির্বাচন করুন।");}
+  const groupRef=doc(collection(db,"chats"));
+  const groupData={type:"group",groupName:name,createdBy:currentUser.uid,members,memberPhones,createdAt:serverTimestamp(),lastMessage:"গ্রুপ তৈরি হয়েছে",lastMessageAt:serverTimestamp()};
+  await setDoc(groupRef,groupData);
+  status("groupStatus","গ্রুপ তৈরি হয়েছে।");$("groupName").value="";$("groupPhones").value="";$("newGroupArea").classList.add("hidden");
+  openChat(groupRef.id,groupData);
+ }catch(e){console.error(e);status("groupStatus","গ্রুপ তৈরি হয়নি: "+(e.message||e),"error");}
+ finally{$("createGroupBtn").disabled=false;}
+});
 $("chatSearch").addEventListener("input",renderChatList);
-async function renderChatList(){const root=$("chatList");root.innerHTML="";const term=($("chatSearch")?.value||"").trim().toLowerCase();if(!chatCache.length){root.innerHTML='<div class="chat-empty"><p class="muted">এখনো কোনো চ্যাট নেই।<br>নতুন চ্যাট শুরু করুন।</p></div>';return;}const canonicalIds=new Set(chatCache.filter(c=>Array.isArray(c.members)&&c.members.length===2&&c.id===c.members.slice().sort().join("_")).map(c=>c.members.slice().sort().join("_")));const entries=await Promise.all(chatCache.map(async c=>{const peer=(c.members||[]).find(x=>x!==currentUser.uid);const canonicalId=(c.members||[]).slice().sort().join("_");if(canonicalIds.has(canonicalId)&&c.id!==canonicalId)return null;const profile=peer?await getPeerProfile(peer):{name:"",photoData:""};if(peer)subscribePeerPresence(peer);const phone=c.memberPhones?.[peer]||"BD Messenger ব্যবহারকারী";return {c,peer,profile,phone};}));const visible=entries.filter(x=>x&&(x.profile.name+" "+x.phone+" "+(x.c.lastMessage||"")).toLowerCase().includes(term));if(!visible.length){root.innerHTML='<div class="chat-empty"><p class="muted">এই নামে কোনো চ্যাট পাওয়া যায়নি।</p></div>';return;}visible.forEach(({c,peer,profile,phone})=>{const label=profile.name||phone;const b=document.createElement("button");b.className="chat-item";b.innerHTML=avatarHTML(profile,phone)+'<span class="chat-copy"><strong>'+escapeText(label)+'</strong>'+presenceLabel(peer)+'<small>'+escapeText(c.lastMessage||"কথোপকথন খুলুন")+'</small></span>';b.addEventListener("click",()=>openChat(c.id,c));root.appendChild(b);});}
+async function renderChatList(){
+ const root=$("chatList");root.innerHTML="";const term=($("chatSearch")?.value||"").trim().toLowerCase();
+ if(!chatCache.length){root.innerHTML='<div class="chat-empty"><p class="muted">এখনো কোনো চ্যাট নেই।<br>নতুন চ্যাট শুরু করুন বা গ্রুপ তৈরি করুন।</p></div>';return;}
+ const canonicalIds=new Set(chatCache.filter(c=>Array.isArray(c.members)&&c.members.length===2&&c.id===c.members.slice().sort().join("_")).map(c=>c.members.slice().sort().join("_")));
+ const entries=await Promise.all(chatCache.map(async c=>{
+  const isGroup=c.type==="group"||(Array.isArray(c.members)&&c.members.length>2);
+  if(isGroup)return {c,isGroup,peer:null,profile:{name:c.groupName||"নতুন গ্রুপ",photoData:""},phone:""};
+  const peer=(c.members||[]).find(x=>x!==currentUser.uid);const canonicalId=(c.members||[]).slice().sort().join("_");
+  if(canonicalIds.has(canonicalId)&&c.id!==canonicalId)return null;
+  const profile=peer?await getPeerProfile(peer):{name:"",photoData:""};if(peer)subscribePeerPresence(peer);
+  const phone=c.memberPhones?.[peer]||"BD Messenger ব্যবহারকারী";return {c,isGroup:false,peer,profile,phone};
+ }));
+ const visible=entries.filter(x=>x&&((x.isGroup?x.c.groupName:(x.profile.name+" "+x.phone))+" "+(x.c.lastMessage||"")).toLowerCase().includes(term));
+ if(!visible.length){root.innerHTML='<div class="chat-empty"><p class="muted">এই নামে কোনো চ্যাট পাওয়া যায়নি।</p></div>';return;}
+ visible.forEach(({c,peer,profile,phone,isGroup})=>{
+  const label=isGroup?(c.groupName||"নতুন গ্রুপ"):(profile.name||phone);const b=document.createElement("button");b.className="chat-item";
+  const avatar=isGroup?'<span class="avatar group-badge">👥</span>':avatarHTML(profile,phone);
+  const sub=isGroup?'<span class="presence-line">গ্রুপ • '+(c.members||[]).length+' জন সদস্য</span>':presenceLabel(peer);
+  b.innerHTML=avatar+'<span class="chat-copy"><strong>'+escapeText(label)+'</strong>'+sub+'<small>'+escapeText(c.lastMessage||"কথোপকথন খুলুন")+'</small></span>';
+  b.addEventListener("click",()=>openChat(c.id,c));root.appendChild(b);
+ });
+}
 async function openChat(id,data){
  activeChat={id,...data};
- const peer=(data.members||[]).find(x=>x!==currentUser.uid);
+ const isGroup=data.type==="group"||(Array.isArray(data.members)&&data.members.length>2);
+ const peer=isGroup?null:(data.members||[]).find(x=>x!==currentUser.uid);
  const peerProfile=peer?await getPeerProfile(peer):{name:"",photoData:""};
- $("chatTitle").textContent=peerProfile.name||data.memberPhones?.[peer]||"চ্যাট";
- $("chatHint").textContent="ব্যক্তিগত চ্যাট";
- $("messageInput").disabled=false;$("sendBtn").disabled=false;$("chooseImageBtn").disabled=false;$("recordVoiceBtn").disabled=false;$("audioCallBtn").disabled=false;$("videoCallBtn").disabled=false;
+ $("chatTitle").textContent=isGroup?(data.groupName||"গ্রুপ"):(peerProfile.name||data.memberPhones?.[peer]||"চ্যাট");
+ $("chatHint").textContent=isGroup?"গ্রুপ • "+(data.members||[]).length+" জন সদস্য":"ব্যক্তিগত চ্যাট";
+ $("messageInput").disabled=false;$("sendBtn").disabled=false;$("chooseImageBtn").disabled=false;$("recordVoiceBtn").disabled=false;$("audioCallBtn").disabled=isGroup;$("videoCallBtn").disabled=isGroup;
  if(stopMessages)stopMessages();
  const q=query(collection(db,"chats",id,"messages"),orderBy("createdAt","asc"));
  stopMessages=onSnapshot(q,snap=>{
@@ -126,6 +174,7 @@ async function openChat(id,data){
   snap.forEach(d=>{
    const m=d.data(),div=document.createElement("div"),mine=m.senderId===currentUser.uid;
    div.className="bubble"+(mine?" mine":"");
+   if(isGroup&&!mine){const sender=document.createElement("div");sender.className="group-sender";sender.textContent=profileCache[m.senderId]?.name||"সদস্য";div.appendChild(sender);if(!profileCache[m.senderId])getPeerProfile(m.senderId).then(p=>{sender.textContent=p.name||"সদস্য";}).catch(()=>{});}
    if(m.imageData){
     const image=document.createElement("img");
     image.className="bubble-image";image.src=m.imageData;image.alt="পাঠানো ছবি";
