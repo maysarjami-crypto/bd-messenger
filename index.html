@@ -29,7 +29,9 @@ button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;colo
 .chat-empty{padding:18px 10px;text-align:center;background:#f7faf9;border-radius:14px}.chat-list .chat-item{flex-direction:row;align-items:center;gap:11px;min-height:68px;padding:10px 12px;border-radius:15px}
 .chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}#messages{height:48vh;min-height:260px;max-height:560px;overflow:auto;background:radial-gradient(circle at top,#f8fcfa,#eaf4f0);border:1px solid #e0ebe6;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px}
 .bubble{max-width:84%;padding:11px 13px;border-radius:16px 16px 16px 5px;background:#fff;align-self:flex-start;box-shadow:0 2px 6px #173e3510;overflow-wrap:anywhere;line-height:1.5}.bubble.mine{background:#d9fdd3;align-self:flex-end;border-radius:16px 16px 5px 16px}.bubble small{display:block;font-size:10px;color:#667771;margin-top:4px;text-align:right}.receipt{font-size:12px;font-weight:800;letter-spacing:-2px;margin-left:4px;color:#71817d}.receipt.read{color:#1685d5}
-.sendrow{display:flex;gap:8px;margin-top:11px}.sendrow input{border-radius:24px;background:#f8fbfa;flex:1;min-width:0}.sendrow button{border-radius:24px;padding-left:19px;padding-right:19px;flex:0 0 auto}
+.bubble-image{display:block;max-width:100%;width:auto;height:auto;max-height:300px;object-fit:contain;border-radius:10px}
+.sendrow{display:flex;gap:8px;margin-top:11px}.sendrow input{border-radius:24px;background:#f8fbfa;flex:1;min-width:0}.sendrow button{border-radius:24px;padding-left:15px;padding-right:15px;flex:0 0 auto}
+#imagePreview{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px;background:#f3f8f6;border-radius:12px}#imagePreview img{width:68px;height:68px;object-fit:cover;border-radius:9px}
 footer{text-align:center;color:#71817d;font-size:11px;padding:18px 10px}#chatListTitle{margin-bottom:12px}.chat-head h2{font-weight:800}
 .profile-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.profile-photo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#d6f2e9,#9bd9c7);display:grid;place-items:center;color:#075e54;font-size:27px;font-weight:800;border:3px solid #e1f2ec}.profile-photo img{width:100%;height:100%;object-fit:cover}.profile-actions{flex:1;min-width:180px}.profile-actions input{font-size:14px;padding:10px}.profile-actions button{margin-top:9px}
 @media(min-width:650px){.chat-layout{grid-template-columns:260px minmax(0,1fr)}}
@@ -44,8 +46,12 @@ footer{text-align:center;color:#71817d;font-size:11px;padding:18px 10px}#chatLis
 <div class="panel"><div class="chat-head"><div><h2 style="margin:0">আপনার চ্যাট</h2><div id="welcome" class="muted"></div></div><button id="newChatBtn">নতুন চ্যাট</button></div>
 <div style="margin-top:15px;border-top:1px solid #e7efec;padding-top:13px"><div class="profile-tools"><div id="myPhotoPreview" class="profile-photo">BD</div><div class="profile-actions"><strong style="font-size:14px">আপনার প্রোফাইল ছবি</strong><div class="muted">ছবি নির্বাচন করে সংরক্ষণ করুন।</div><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"><button id="savePhotoBtn">ছবি সংরক্ষণ</button></div></div><div id="photoStatus" class="muted" style="margin-top:9px">ছবি এখনো নির্বাচন করা হয়নি।</div></div>
 <div id="newChatArea" class="hidden" style="margin-top:14px"><label for="contactPhone">যার সঙ্গে কথা বলবেন তার মোবাইল নম্বর</label><div class="row"><input id="contactPhone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX"><button id="startChatBtn">খুঁজুন</button></div><div id="newChatStatus" class="status">শুধু BD Messenger-এ নিবন্ধিত নম্বরের সঙ্গে চ্যাট শুরু করা যাবে।</div></div></div>
-<div class="chat-layout"><div class="panel"><h2 id="chatListTitle">চ্যাট তালিকা</h2><div class="chat-search"><input id="chatSearch" type="search" placeholder="চ্যাট খুঁজুন..." aria-label="চ্যাট খুঁজুন"></div><div id="chatList" class="chat-list"><p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p></div></div><div class="panel"><div class="chat-head"><h2 id="chatTitle" style="margin:0">কথোপকথন</h2><span id="chatHint" class="muted">একটি চ্যাট বেছে নিন</span></div><div id="messages" style="margin-top:12px"><p class="muted">চ্যাট খুললে এখানে মেসেজ দেখা যাবে।</p></div><div class="sendrow"><input id="messageInput" maxlength="5000" placeholder="মেসেজ লিখুন..." disabled><button id="sendBtn" disabled>পাঠান</button></div><div id="chatStatus" class="muted" style="margin-top:8px"></div></div></div></section>
-<footer>BD Messenger • ফোন OTP ও ব্যক্তিগত টেক্সট চ্যাট</footer>
+<div class="chat-layout"><div class="panel"><h2 id="chatListTitle">চ্যাট তালিকা</h2><div class="chat-search"><input id="chatSearch" type="search" placeholder="চ্যাট খুঁজুন..." aria-label="চ্যাট খুঁজুন"></div><div id="chatList" class="chat-list"><p class="muted">এখনো কোনো চ্যাট নেই। নতুন চ্যাট শুরু করুন।</p></div></div><div class="panel"><div class="chat-head"><h2 id="chatTitle" style="margin:0">কথোপকথন</h2><span id="chatHint" class="muted">একটি চ্যাট বেছে নিন</span></div><div id="messages" style="margin-top:12px"><p class="muted">চ্যাট খুললে এখানে মেসেজ দেখা যাবে।</p></div>
+<div class="sendrow"><button id="chooseImageBtn" class="secondary" disabled>ছবি</button><input id="messageInput" maxlength="5000" placeholder="মেসেজ লিখুন..." disabled><button id="sendBtn" disabled>পাঠান</button></div>
+<input id="chatImageFile" class="hidden" type="file" accept="image/jpeg,image/png,image/webp">
+<div id="imagePreview" class="hidden"><img id="imagePreviewImg" alt="নির্বাচিত ছবির প্রিভিউ"><span id="imagePreviewText" class="muted" style="flex:1">ছবি পাঠানোর জন্য প্রস্তুত</span><button id="cancelImageBtn" class="danger">বাতিল</button><button id="sendImageBtn">ছবি পাঠান</button></div>
+<div id="chatStatus" class="muted" style="margin-top:8px"></div></div></div></section>
+<footer>BD Messenger • ফোন OTP, ব্যক্তিগত টেক্সট ও ছোট ছবি চ্যাট</footer>
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
@@ -54,7 +60,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, query
 const firebaseConfig={apiKey:"AIzaSyBI9IxqsQ3I4W2CpTN4jWNDgtdcJum_2Jg",authDomain:"bd-messenger-411f0.firebaseapp.com",projectId:"bd-messenger-411f0",storageBucket:"bd-messenger-411f0.firebasestorage.app",messagingSenderId:"923198180409",appId:"1:923198180409:web:02b0e565dfb07390a291e8"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let confirmation=null,verifier=null,currentUser=null,currentProfile=null,stopChats=null,stopMessages=null,activeChat=null,chatCache=[],profileCache={};
-let selectedPhotoData=null;
+let selectedPhotoData=null,selectedChatImageData=null;
 const receiptUpdates=new Set();
 function status(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="status"+(type?" "+type:"");}
 function normalizePhone(value){let p=value.trim().replace(/[()\s-]/g,"");if(/^01\d{9}$/.test(p))p="+88"+p;if(/^8801\d{9}$/.test(p))p="+"+p;return /^\+8801\d{9}$/.test(p)?p:null;}
@@ -80,17 +86,82 @@ function startChatListener(){
     $("chatList").textContent="চ্যাট তালিকা লোড হয়নি: "+e.message;
   });
 }
-
-onAuthStateChanged(auth,async user=>{currentUser=user;if(stopChats){stopChats();stopChats=null;}if(stopMessages){stopMessages();stopMessages=null;}activeChat=null;currentProfile=null;profileCache={};if(!user){show("login");return;}try{const ref=doc(db,"users",user.uid),snap=await getDoc(ref);if(!snap.exists()){show("profile");$("displayName").value="";return;}currentProfile=snap.data();if(currentProfile.name)await publishMyName(currentProfile.name);await setDoc(doc(db,"phoneIndex",user.phoneNumber),{uid:user.uid,phone:user.phoneNumber},{merge:true});show("app");$("welcome").textContent="স্বাগতম, "+(currentProfile.name||"ব্যবহারকারী");const pub=await getDoc(doc(db,"publicProfiles",user.uid));if(pub.exists()&&pub.data().photoData)currentProfile.photoData=pub.data().photoData;showMyPhoto(currentProfile.photoData||"");startChatListener();}catch(e){console.error(e);show("profile");status("profileStatus","অ্যাপ চালু করতে সমস্যা হয়েছে: "+(e.message||e),"error");}});
+onAuthStateChanged(auth,async user=>{currentUser=user;if(stopChats){stopChats();stopChats=null;}if(stopMessages){stopMessages();stopMessages=null;}activeChat=null;currentProfile=null;profileCache={};if(!user){show("login");return;}try{const ref=doc(db,"users",user.uid),snap=await getDoc(ref);if(!snap.exists()){show("profile");return;}currentProfile=snap.data();if(currentProfile.name)await publishMyName(currentProfile.name);await setDoc(doc(db,"phoneIndex",user.phoneNumber),{uid:user.uid,phone:user.phoneNumber},{merge:true});show("app");$("welcome").textContent="স্বাগতম, "+(currentProfile.name||"ব্যবহারকারী");const pub=await getDoc(doc(db,"publicProfiles",user.uid));if(pub.exists()&&pub.data().photoData)currentProfile.photoData=pub.data().photoData;showMyPhoto(currentProfile.photoData||"");startChatListener();}catch(e){console.error(e);show("profile");status("profileStatus","অ্যাপ চালু করতে সমস্যা হয়েছে: "+(e.message||e),"error");}});
 $("saveProfileBtn").addEventListener("click",async()=>{const name=$("displayName").value.trim();if(!name){status("profileStatus","আপনার নাম লিখুন।","error");return;}if(!currentUser)return;$("saveProfileBtn").disabled=true;try{const data={uid:currentUser.uid,phone:currentUser.phoneNumber,name,createdAt:serverTimestamp()};await setDoc(doc(db,"users",currentUser.uid),data,{merge:true});await setDoc(doc(db,"phoneIndex",currentUser.phoneNumber),{uid:currentUser.uid,phone:currentUser.phoneNumber},{merge:true});await publishMyName(name);currentProfile=data;show("app");$("welcome").textContent="স্বাগতম, "+name;showMyPhoto("");startChatListener();}catch(e){status("profileStatus","সংরক্ষণ হয়নি: "+(e.message||e),"error");}finally{$("saveProfileBtn").disabled=false;}});
 $("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(e){alert(friendlyError(e));}});
-$("newChatBtn").addEventListener("click",()=>$ ("newChatArea").classList.toggle("hidden"));
+$("newChatBtn").addEventListener("click",()=>$("newChatArea").classList.toggle("hidden"));
 $("startChatBtn").addEventListener("click",async()=>{const phone=normalizePhone($("contactPhone").value);if(!phone){status("newChatStatus","সঠিক নম্বর লিখুন। উদাহরণ: +8801XXXXXXXXX","error");return;}if(phone===currentUser.phoneNumber){status("newChatStatus","নিজের নম্বরে চ্যাট শুরু করা যাবে না।","error");return;}$("startChatBtn").disabled=true;try{const indexSnap=await getDoc(doc(db,"phoneIndex",phone));if(!indexSnap.exists()){status("newChatStatus","এই নম্বরটি এখনো BD Messenger-এ নিবন্ধিত নয়।","error");return;}const peerUid=indexSnap.data().uid;if(!peerUid||peerUid===currentUser.uid){status("newChatStatus","এই নম্বরের সঙ্গে চ্যাট শুরু করা যাচ্ছে না।","error");return;}const members=[currentUser.uid,peerUid].sort();const chatId=members.join("_");const chatData={members,memberPhones:{[currentUser.uid]:currentUser.phoneNumber,[peerUid]:phone},createdAt:serverTimestamp(),lastMessage:""};await setDoc(doc(db,"chats",chatId),chatData,{merge:true});status("newChatStatus","একই ব্যক্তিগত চ্যাট খোলা হয়েছে।");$("contactPhone").value="";$("newChatArea").classList.add("hidden");openChat(chatId,{...chatData});}catch(e){console.error(e);status("newChatStatus","চ্যাট শুরু হয়নি: "+(e.message||e),"error");}finally{$("startChatBtn").disabled=false;}});
 $("chatSearch").addEventListener("input",renderChatList);
 async function renderChatList(){const root=$("chatList");root.innerHTML="";const term=($("chatSearch")?.value||"").trim().toLowerCase();if(!chatCache.length){root.innerHTML='<div class="chat-empty"><p class="muted">এখনো কোনো চ্যাট নেই।<br>নতুন চ্যাট শুরু করুন।</p></div>';return;}const canonicalIds=new Set(chatCache.filter(c=>Array.isArray(c.members)&&c.members.length===2&&c.id===c.members.slice().sort().join("_")).map(c=>c.members.slice().sort().join("_")));const entries=await Promise.all(chatCache.map(async c=>{const peer=(c.members||[]).find(x=>x!==currentUser.uid);const canonicalId=(c.members||[]).slice().sort().join("_");if(canonicalIds.has(canonicalId)&&c.id!==canonicalId)return null;const profile=peer?await getPeerProfile(peer):{name:"",photoData:""};const phone=c.memberPhones?.[peer]||"BD Messenger ব্যবহারকারী";return {c,peer,profile,phone};}));const visible=entries.filter(x=>x&&(x.profile.name+" "+x.phone+" "+(x.c.lastMessage||"")).toLowerCase().includes(term));if(!visible.length){root.innerHTML='<div class="chat-empty"><p class="muted">এই নামে কোনো চ্যাট পাওয়া যায়নি।</p></div>';return;}visible.forEach(({c,profile,phone})=>{const label=profile.name||phone;const b=document.createElement("button");b.className="chat-item";b.innerHTML=avatarHTML(profile,phone)+'<span class="chat-copy"><strong>'+escapeText(label)+'</strong><small>'+escapeText(c.lastMessage||"কথোপকথন খুলুন")+'</small></span>';b.addEventListener("click",()=>openChat(c.id,c));root.appendChild(b);});}
-async function openChat(id,data){activeChat={id,...data};const peer=(data.members||[]).find(x=>x!==currentUser.uid);const peerProfile=peer?await getPeerProfile(peer):{name:"",photoData:""};$("chatTitle").textContent=peerProfile.name||data.memberPhones?.[peer]||"চ্যাট";$("chatHint").textContent="ব্যক্তিগত চ্যাট";$("messageInput").disabled=false;$("sendBtn").disabled=false;if(stopMessages)stopMessages();const q=query(collection(db,"chats",id,"messages"),orderBy("createdAt","asc"));stopMessages=onSnapshot(q,snap=>{const root=$("messages");root.innerHTML="";snap.forEach(d=>{const m=d.data(),div=document.createElement("div");const mine=m.senderId===currentUser.uid;div.className="bubble"+(mine?" mine":"");const time=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";let receipt="";if(mine){const read=!!m.readAt,delivered=!!m.deliveredAt;receipt='<span class="receipt '+(read?"read":"")+'">'+(read?"✓✓":delivered?"✓✓":"✓")+'</span>';}div.innerHTML=escapeText(m.text)+"<small>"+escapeText(time)+receipt+"</small>";root.appendChild(div);if(!mine){const needsDelivery=!m.deliveredAt;const needsRead=document.visibilityState==="visible"&&!m.readAt;if((needsDelivery||needsRead)&&!receiptUpdates.has(d.id)){receiptUpdates.add(d.id);const receiptData={};if(needsDelivery)receiptData.deliveredAt=serverTimestamp();if(needsRead)receiptData.readAt=serverTimestamp();updateDoc(doc(db,"chats",id,"messages",d.id),receiptData).catch(e=>console.warn("রিসিপ্ট আপডেট হয়নি",e)).finally(()=>receiptUpdates.delete(d.id));}}});if(!snap.size)root.innerHTML='<p class="muted">এখানে প্রথম মেসেজটি পাঠান।</p>';root.scrollTop=root.scrollHeight;},e=>{$("chatStatus").textContent="মেসেজ লোড হয়নি: "+e.message;});}
+async function openChat(id,data){
+ activeChat={id,...data};
+ const peer=(data.members||[]).find(x=>x!==currentUser.uid);
+ const peerProfile=peer?await getPeerProfile(peer):{name:"",photoData:""};
+ $("chatTitle").textContent=peerProfile.name||data.memberPhones?.[peer]||"চ্যাট";
+ $("chatHint").textContent="ব্যক্তিগত চ্যাট";
+ $("messageInput").disabled=false;$("sendBtn").disabled=false;$("chooseImageBtn").disabled=false;
+ if(stopMessages)stopMessages();
+ const q=query(collection(db,"chats",id,"messages"),orderBy("createdAt","asc"));
+ stopMessages=onSnapshot(q,snap=>{
+  const root=$("messages");root.innerHTML="";
+  snap.forEach(d=>{
+   const m=d.data(),div=document.createElement("div"),mine=m.senderId===currentUser.uid;
+   div.className="bubble"+(mine?" mine":"");
+   if(m.imageData){
+    const image=document.createElement("img");
+    image.className="bubble-image";image.src=m.imageData;image.alt="পাঠানো ছবি";
+    image.loading="lazy";div.appendChild(image);
+   }
+   if(m.text){const textNode=document.createElement("div");textNode.textContent=m.text;div.appendChild(textNode);}
+   const time=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";
+   const small=document.createElement("small");small.textContent=time;
+   if(mine){const read=!!m.readAt,delivered=!!m.deliveredAt;const tick=document.createElement("span");tick.className="receipt"+(read?" read":"");tick.textContent=read?"✓✓":delivered?"✓✓":"✓";small.appendChild(tick);}
+   div.appendChild(small);root.appendChild(div);
+   if(!mine){const needsDelivery=!m.deliveredAt;const needsRead=document.visibilityState==="visible"&&!m.readAt;if((needsDelivery||needsRead)&&!receiptUpdates.has(d.id)){receiptUpdates.add(d.id);const receiptData={};if(needsDelivery)receiptData.deliveredAt=serverTimestamp();if(needsRead)receiptData.readAt=serverTimestamp();updateDoc(doc(db,"chats",id,"messages",d.id),receiptData).catch(e=>console.warn("রিসিপ্ট আপডেট হয়নি",e)).finally(()=>receiptUpdates.delete(d.id));}}
+  });
+  if(!snap.size)root.innerHTML='<p class="muted">এখানে প্রথম মেসেজটি পাঠান।</p>';
+  root.scrollTop=root.scrollHeight;
+ },e=>{$("chatStatus").textContent="মেসেজ লোড হয়নি: "+e.message;});
+}
 async function sendMessage(){const text=$("messageInput").value.trim();if(!text||!activeChat)return;$("sendBtn").disabled=true;try{await addDoc(collection(db,"chats",activeChat.id,"messages"),{senderId:currentUser.uid,text,createdAt:serverTimestamp()});await setDoc(doc(db,"chats",activeChat.id),{lastMessage:text,lastMessageAt:serverTimestamp()},{merge:true});$("messageInput").value="";$("chatStatus").textContent="";}catch(e){$("chatStatus").textContent="মেসেজ পাঠানো যায়নি: "+e.message;}finally{$("sendBtn").disabled=false;}}
 $("sendBtn").addEventListener("click",sendMessage);$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+function clearChatImage(){selectedChatImageData=null;$("chatImageFile").value="";$("imagePreview").classList.add("hidden");$("imagePreviewImg").removeAttribute("src");$("sendImageBtn").disabled=false;}
+$("chooseImageBtn").addEventListener("click",()=>{if(activeChat)$("chatImageFile").click();});
+$("cancelImageBtn").addEventListener("click",clearChatImage);
+$("chatImageFile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];selectedChatImageData=null;
+ if(!file){$("imagePreview").classList.add("hidden");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){ $("chatStatus").textContent="JPG, PNG অথবা WebP ছবি নির্বাচন করুন।";e.target.value="";return;}
+ if(file.size>8*1024*1024){$("chatStatus").textContent="ছবিটি ৮ MB-এর চেয়ে ছোট হতে হবে।";e.target.value="";return;}
+ $("chatStatus").textContent="ছবি ছোট করা হচ্ছে...";
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+ img.onload=()=>{
+  try{
+   const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   let data=canvas.toDataURL("image/jpeg",0.72);
+   for(let quality=0.62;data.length>450000&&quality>=0.30;quality-=0.08)data=canvas.toDataURL("image/jpeg",quality);
+   if(data.length>450000){$("chatStatus").textContent="ছবিটি যথেষ্ট ছোট করা যায়নি। অন্য ছবি নির্বাচন করুন।";clearChatImage();}
+   else{selectedChatImageData=data;$("imagePreviewImg").src=data;$("imagePreviewText").textContent="ছবি পাঠানোর জন্য প্রস্তুত";$("imagePreview").classList.remove("hidden");$("chatStatus").textContent="ছবি প্রস্তুত। ‘ছবি পাঠান’ চাপুন।";}
+  }catch(err){$("chatStatus").textContent="ছবি প্রস্তুত করা যায়নি। অন্য ছবি দিন।";clearChatImage();}
+  URL.revokeObjectURL(url);
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);$("chatStatus").textContent="ছবিটি খোলা যায়নি। অন্য ছবি দিন।";clearChatImage();};
+ img.src=url;
+});
+$("sendImageBtn").addEventListener("click",async()=>{
+ if(!selectedChatImageData||!activeChat||!currentUser)return;
+ $("sendImageBtn").disabled=true;$("chooseImageBtn").disabled=true;
+ try{
+  await addDoc(collection(db,"chats",activeChat.id,"messages"),{senderId:currentUser.uid,imageData:selectedChatImageData,createdAt:serverTimestamp()});
+  await setDoc(doc(db,"chats",activeChat.id),{lastMessage:"📷 ছবি",lastMessageAt:serverTimestamp()},{merge:true});
+  clearChatImage();$("chatStatus").textContent="ছবি পাঠানো হয়েছে।";
+ }catch(e){console.error(e);$("chatStatus").textContent="ছবি পাঠানো যায়নি: "+(e.message||e);}
+ finally{$("sendImageBtn").disabled=false;$("chooseImageBtn").disabled=!activeChat;}
+});
 $("photoFile").addEventListener("change",async e=>{const file=e.target.files?.[0];selectedPhotoData=null;if(!file){$("photoStatus").textContent="ছবি নির্বাচন করা হয়নি।";return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status("photoStatus","JPG, PNG অথবা WebP ছবি নির্বাচন করুন।","error");e.target.value="";return;}if(file.size>8*1024*1024){status("photoStatus","ছবিটি ৮ MB-এর চেয়ে ছোট হতে হবে।","error");e.target.value="";return;}try{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{try{const max=320,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL("image/jpeg",0.68);if(data.length>140000)data=canvas.toDataURL("image/jpeg",0.48);if(data.length>145000){status("photoStatus","ছবিটি ছোট করা যাচ্ছে না। অন্য একটি ছবি নির্বাচন করুন।","error");}else{selectedPhotoData=data;showMyPhoto(data);status("photoStatus","ছবি প্রস্তুত। এখন ‘ছবি সংরক্ষণ’ চাপুন।");}}catch(err){status("photoStatus","ছবি প্রস্তুত করা যায়নি। অন্য ছবি দিন।","error");}URL.revokeObjectURL(url);};img.onerror=()=>{URL.revokeObjectURL(url);status("photoStatus","ছবিটি খোলা যায়নি। অন্য ছবি দিন।","error");};img.src=url;}catch(err){status("photoStatus","ছবি পড়তে সমস্যা হয়েছে।","error");}});
 $("savePhotoBtn").addEventListener("click",async()=>{if(!currentUser||!currentProfile){status("photoStatus","আগে আপনার প্রোফাইল সম্পূর্ণ করুন।","error");return;}if(!selectedPhotoData){status("photoStatus","আগে একটি ছবি নির্বাচন করুন।","error");return;}$("savePhotoBtn").disabled=true;try{const name=currentProfile.name||"ব্যবহারকারী";await setDoc(doc(db,"publicProfiles",currentUser.uid),{uid:currentUser.uid,name,photoData:selectedPhotoData,updatedAt:serverTimestamp()},{merge:true});currentProfile.photoData=selectedPhotoData;profileCache[currentUser.uid]={name,photoData:selectedPhotoData};showMyPhoto(selectedPhotoData);status("photoStatus","প্রোফাইল ছবি সংরক্ষণ হয়েছে। অন্য ব্যবহারকারীরা রিফ্রেশ করলে ছবিটি দেখতে পারবে।");selectedPhotoData=null;$("photoFile").value="";renderChatList();}catch(e){console.error(e);status("photoStatus","ছবি সংরক্ষণ হয়নি: "+(e.message||e),"error");}finally{$("savePhotoBtn").disabled=false;}});
 </script>
