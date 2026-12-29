@@ -253,7 +253,7 @@ async function prepareCall(type){
  $("activeCallTitle").textContent=type==="video"?"ভিডিও কল":"অডিও কল";
  $("activeCallStatus").textContent="অন্য ব্যবহারকারীর সঙ্গে সংযোগ করা হচ্ছে...";
  $("activeCallLayer").classList.remove("hidden");
- return peer;
+ return peerConnection;
 }
 async function startCall(type){
  if(activeCallId)return;
