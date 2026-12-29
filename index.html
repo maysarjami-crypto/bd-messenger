@@ -240,12 +240,14 @@ async function prepareCall(type){
  if(!activeChat||!currentUser)throw new Error("আগে একটি চ্যাট খুলুন।");
  const peer=(activeChat.members||[]).find(x=>x!==currentUser.uid);
  if(!peer)throw new Error("অন্য ব্যবহারকারীকে পাওয়া যায়নি।");
- if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)throw new Error("এই ব্রাউজারে অডিও/ভিডিও কল সমর্থিত নয়।");
+ const RTC=window.RTCPeerConnection||window.webkitRTCPeerConnection;
+ if(!navigator.mediaDevices?.getUserMedia||!RTC)throw new Error("এই ব্রাউজারে WebRTC কল সমর্থিত নয়। Chrome-এ সরাসরি খুলে চেষ্টা করুন।");
  localCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"});
  $("localVideo").srcObject=localCallStream;
  $("localVideo").classList.toggle("hidden",type!=="video");
  $("remoteVideo").classList.toggle("hidden",type!=="video");
- peerConnection=new RTCPeerConnection(rtcConfig);
+ peerConnection=new RTC(rtcConfig);
+ if(typeof peerConnection.createOffer!=="function"||typeof peerConnection.createAnswer!=="function"){peerConnection.close();peerConnection=null;throw new Error("এই ব্রাউজারের WebRTC API অসম্পূর্ণ (createOffer পাওয়া যায়নি)। Chrome-এর মূল অ্যাপে লিংক খুলুন।");}
  peerConnection.ontrack=e=>{const stream=e.streams?.[0];if(stream){$("remoteVideo").srcObject=stream;$("activeCallStatus").textContent="কল সংযুক্ত হয়েছে।";}};
  peerConnection.onicecandidate=async e=>{if(!e.candidate||!activeCallId)return;const side=activeCallRole==="caller"?"callerCandidates":"calleeCandidates";try{await addDoc(collection(db,"calls",activeCallId,side),{uid:currentUser.uid,candidate:e.candidate.toJSON(),createdAt:serverTimestamp()});}catch(err){console.warn("কল candidate পাঠানো যায়নি",err);}};
  peerConnection.onconnectionstatechange=()=>{if(!peerConnection)return;const state=peerConnection.connectionState;if(state==="connected")$("activeCallStatus").textContent="কল সংযুক্ত হয়েছে।";if(state==="failed")$("activeCallStatus").textContent="সংযোগ ব্যর্থ। অন্য নেটওয়ার্কে চেষ্টা করুন।";if(state==="disconnected")$("activeCallStatus").textContent="সংযোগ বিচ্ছিন্ন হচ্ছে...";};
