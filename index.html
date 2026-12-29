@@ -54,7 +54,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e5efec;colo
 <div id="imagePreview" class="hidden"><img id="imagePreviewImg" alt="নির্বাচিত ছবির প্রিভিউ"><span id="imagePreviewText" class="muted" style="flex:1">ছবি পাঠানোর জন্য প্রস্তুত</span><button id="cancelImageBtn" class="danger">বাতিল</button><button id="sendImageBtn">ছবি পাঠান</button></div>
 <div id="chatStatus" class="muted" style="margin-top:8px"></div></div></div></section>
 <div id="incomingCallLayer" class="call-layer hidden"><div class="call-card"><h2 id="incomingCallTitle">ইনকামিং কল</h2><p id="incomingCallText" class="call-note">আপনাকে কল করা হচ্ছে।</p><div class="call-controls"><button id="acceptCallBtn">কল ধরুন</button><button id="rejectCallBtn" class="danger">কেটে দিন</button></div></div></div>
-<div id="activeCallLayer" class="call-layer hidden"><div class="call-card"><h2 id="activeCallTitle">কল চলছে</h2><p id="activeCallStatus" class="call-note">সংযোগ হচ্ছে...</p><div class="call-videos"><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline style="max-height:130px"></video></div><div class="call-controls"><button id="endCallBtn" class="danger">কল শেষ করুন</button></div></div></div>
+<div id="activeCallLayer" class="call-layer hidden"><div class="call-card"><h2 id="activeCallTitle">কল চলছে</h2><p id="activeCallStatus" class="call-note">সংযোগ হচ্ছে...</p><audio id="remoteAudio" autoplay playsinline style="display:none"></audio><div class="call-videos"><video id="remoteVideo" autoplay muted playsinline></video><video id="localVideo" autoplay muted playsinline style="max-height:130px"></video></div><div class="call-controls"><button id="endCallBtn" class="danger">কল শেষ করুন</button></div></div></div>
 <footer>BD Messenger • মেসেজ, ছবি, ভয়েস ও অডিও/ভিডিও কল</footer>
 </main>
 <script type="module">
@@ -248,7 +248,13 @@ async function prepareCall(type){
  $("remoteVideo").classList.toggle("hidden",type!=="video");
  peerConnection=new RTC(rtcConfig);
  if(typeof peerConnection.createOffer!=="function"||typeof peerConnection.createAnswer!=="function"){peerConnection.close();peerConnection=null;throw new Error("এই ব্রাউজারের WebRTC API অসম্পূর্ণ (createOffer পাওয়া যায়নি)। Chrome-এর মূল অ্যাপে লিংক খুলুন।");}
- peerConnection.ontrack=e=>{const stream=e.streams?.[0];if(stream){$("remoteVideo").srcObject=stream;$("activeCallStatus").textContent="কল সংযুক্ত হয়েছে।";}};
+ peerConnection.ontrack=async e=>{
+  const stream=e.streams?.[0]||new MediaStream([e.track]);
+  $("remoteAudio").srcObject=stream;
+  if(type==="video")$("remoteVideo").srcObject=stream;
+  try{await $("remoteAudio").play();if(type==="video")await $("remoteVideo").play();$("activeCallStatus").textContent="কল সংযুক্ত হয়েছে। কথা বলুন।";}
+  catch(err){$("activeCallStatus").textContent="অডিও চালু করতে স্ক্রিনে একবার চাপ দিন।";console.warn("রিমোট অডিও প্লে হয়নি",err);}
+ };
  peerConnection.onicecandidate=async e=>{if(!e.candidate||!activeCallId)return;const side=activeCallRole==="caller"?"callerCandidates":"calleeCandidates";try{await addDoc(collection(db,"calls",activeCallId,side),{uid:currentUser.uid,candidate:e.candidate.toJSON(),createdAt:serverTimestamp()});}catch(err){console.warn("কল candidate পাঠানো যায়নি",err);}};
  peerConnection.onconnectionstatechange=()=>{if(!peerConnection)return;const state=peerConnection.connectionState;if(state==="connected")$("activeCallStatus").textContent="কল সংযুক্ত হয়েছে।";if(state==="failed")$("activeCallStatus").textContent="সংযোগ ব্যর্থ। অন্য নেটওয়ার্কে চেষ্টা করুন।";if(state==="disconnected")$("activeCallStatus").textContent="সংযোগ বিচ্ছিন্ন হচ্ছে...";};
  attachLocalTracks();
@@ -294,7 +300,7 @@ async function finishCall(notifyPeer=true){
  if(callDocStop){callDocStop();callDocStop=null;}if(remoteCandidateStop){remoteCandidateStop();remoteCandidateStop=null;}
  if(peerConnection){try{peerConnection.ontrack=null;peerConnection.onicecandidate=null;peerConnection.close();}catch{}peerConnection=null;}
  if(localCallStream){localCallStream.getTracks().forEach(t=>t.stop());localCallStream=null;}
- $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("activeCallLayer").classList.add("hidden");
+ $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("remoteAudio").srcObject=null;$("activeCallLayer").classList.add("hidden");
  if(notifyPeer&&id){try{await updateDoc(doc(db,"calls",id),{status:"ended"});}catch(e){console.warn("কল শেষের তথ্য পাঠানো যায়নি",e);}}
  activeCallRole=null;remoteCandidateIds.clear();callFinishing=false;
 }
