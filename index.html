@@ -33,12 +33,7 @@ body.dark-mode .chat-time{color:#a5b8b0}
 body.dark-mode .chat-list .chat-item.active{background:#29483d;border-color:#426858}
 .chat-empty{padding:18px 10px;text-align:center;background:#f7faf9;border-radius:14px}.chat-list .chat-item{flex-direction:row;align-items:center;gap:11px;min-height:68px;padding:10px 12px;border-radius:15px}
 .chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}#messages{height:48vh;min-height:260px;max-height:560px;overflow:auto;background:radial-gradient(circle at top,#f8fcfa,#eaf4f0);border:1px solid #e0ebe6;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px}
-.bubble{max-width:84%;padding:11px 13px;border-radius:16px 16px 16px 5px;background:#fff;align-self:flex-start;box-shadow:0 2px 6px #173e3510;overflow-wrap:anywhere;line-height:1.5}.bubble.mine{background:#d9fdd3;align-self:flex-end;border-radius:16px 16px 5px 16px}.bubble small{display:block;font-size:10px;color:#667771;margin-top:4px;text-align:right}.receipt{font-size:12px;font-weight:800;letter-spacing:-2px;margin-left:4px;color:#71817d}.receipt.read{color:#1685d5}.typing-hint{color:var(--green2)!important;font-weight:700}
-.typing-bubble{align-self:flex-start;display:flex;align-items:center;gap:5px;width:max-content;min-width:54px;padding:12px 15px;background:#fff;border-radius:16px 16px 16px 5px;box-shadow:0 2px 6px #173e3510}
-.typing-bubble span{width:7px;height:7px;border-radius:50%;background:#82958d;animation:typingBounce 1.15s infinite ease-in-out}
-.typing-bubble span:nth-child(2){animation-delay:.16s}.typing-bubble span:nth-child(3){animation-delay:.32s}
-@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
-body.dark-mode .typing-bubble{background:#263c35}body.dark-mode .typing-bubble span{background:#c4d9cf}
+.bubble{max-width:84%;padding:11px 13px;border-radius:16px 16px 16px 5px;background:#fff;align-self:flex-start;box-shadow:0 2px 6px #173e3510;overflow-wrap:anywhere;line-height:1.5}.bubble.mine{background:#d9fdd3;align-self:flex-end;border-radius:16px 16px 5px 16px}.bubble small{display:block;font-size:10px;color:#667771;margin-top:4px;text-align:right}.receipt{font-size:12px;font-weight:800;letter-spacing:-2px;margin-left:4px;color:#71817d}.receipt.read{color:#1685d5}.typing-hint{color:var(--green2)!important;font-weight:700;display:inline-flex;align-items:center;gap:4px}.typing-dots{display:inline-flex;align-items:center;gap:4px;height:18px;vertical-align:middle}.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--green2);display:block;animation:typingBounce 1.15s infinite ease-in-out}.typing-dots span:nth-child(2){animation-delay:.16s}.typing-dots span:nth-child(3){animation-delay:.32s}@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
 .bubble-image{display:block;max-width:100%;width:auto;height:auto;max-height:300px;object-fit:contain;border-radius:10px}.bubble-audio{display:block;width:min(260px,65vw);max-width:100%;height:42px}
 .sendrow{display:flex;gap:8px;margin-top:11px}.sendrow input{border-radius:24px;background:#f8fbfa;flex:1;min-width:0}.sendrow button{border-radius:24px;padding-left:15px;padding-right:15px;flex:0 0 auto}
 #imagePreview{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px;background:#f3f8f6;border-radius:12px}#imagePreview img{width:68px;height:68px;object-fit:cover;border-radius:9px}#audioPreview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px;background:#f3f8f6;border-radius:12px}#audioPreview audio{width:100%;max-width:260px}
@@ -192,7 +187,7 @@ body.dark-mode .chat-search input{background:#14221e;color:#e5efeb}
 <div id="settingsBody" class="hidden"><div class="settings-row"><div><strong>🌙 ডার্ক মোড</strong><div class="muted">রাতের জন্য গাঢ় রং</div></div><button id="darkModeBtn" class="secondary">চালু করুন</button></div>
 <div class="settings-row"><div><strong>📱 অ্যাকাউন্ট</strong><div id="accountPhone" class="muted">প্রবেশ করা নম্বর</div></div></div>
 <div class="settings-row"><div><strong>🔐 নিরাপত্তা</strong><div class="muted">OTP দিয়ে প্রবেশ। পাবলিক/শেয়ার করা ফোনে লগআউট করুন। এই সংস্করণে E2EE চালু নেই।</div></div></div>
-<div class="settings-row"><div><strong>BD Messenger</strong><div class="muted">সংস্করণ ২২ • অ্যানিমেটেড টাইপিং ডট</div></div><button id="settingsLogoutBtn" class="danger">লগআউট</button></div></div></div>
+<div class="settings-row"><div><strong>BD Messenger</strong><div class="muted">সংস্করণ ২১ • টাইপিং ইন্ডিকেটর</div></div><button id="settingsLogoutBtn" class="danger">লগআউট</button></div></div></div>
 </div>
 <div id="newChatArea" class="hidden" style="margin-top:14px"><label for="contactPhone">যার সঙ্গে কথা বলবেন তার মোবাইল নম্বর</label><div class="row"><input id="contactPhone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX"><button id="startChatBtn">খুঁজুন</button></div><div id="newChatStatus" class="status">শুধু BD Messenger-এ নিবন্ধিত নম্বরের সঙ্গে চ্যাট শুরু করা যাবে।</div></div><div id="newGroupArea" class="group-create hidden"><label for="groupName">গ্রুপের নাম</label><input id="groupName" maxlength="40" placeholder="যেমন: বন্ধুরা"><label for="groupPhones">সদস্যদের মোবাইল নম্বর</label><textarea id="groupPhones" placeholder="প্রতি লাইনে একটি নম্বর লিখুন
 +8801XXXXXXXXX
@@ -350,13 +345,8 @@ async function openChat(id,data){
  const refreshTypingHint=()=>{
   const now=Date.now();
   const activeTypers=typingDocs.filter(x=>x.uid!==currentUser.uid&&x.typing&&(!x.updatedAt?.toMillis||(now-x.updatedAt.toMillis())<10000));
-  const root=$("messages");
-  let bubble=$("typingBubble");
-  if(activeTypers.length){
-   if(!bubble){bubble=document.createElement("div");bubble.id="typingBubble";bubble.className="typing-bubble";bubble.setAttribute("aria-label",isGroup?"কেউ লিখছেন":"অন্য ব্যক্তি লিখছেন");bubble.innerHTML="<span></span><span></span><span></span>";root.appendChild(bubble);}
-   root.scrollTop=root.scrollHeight;
-  }else if(bubble){bubble.remove();}
-  $("chatHint").textContent=baseHint;$("chatHint").classList.remove("typing-hint");
+  if(activeTypers.length){$("chatHint").innerHTML="<span class=\"typing-dots\" aria-label=\"লিখছেন...\"><span></span><span></span><span></span></span>";$("chatHint").classList.add("typing-hint");}
+  else{$("chatHint").textContent=baseHint;$("chatHint").classList.remove("typing-hint");}
   clearTimeout(typingDisplayTimer);
   if(typingDocs.some(x=>x.uid!==currentUser.uid&&x.typing))typingDisplayTimer=setTimeout(refreshTypingHint,10000);
  };
@@ -389,7 +379,6 @@ async function openChat(id,data){
    if(!mine){const needsDelivery=!m.deliveredAt;const needsRead=document.visibilityState==="visible"&&!m.readAt;if((needsDelivery||needsRead)&&!receiptUpdates.has(d.id)){receiptUpdates.add(d.id);const receiptData={};if(needsDelivery)receiptData.deliveredAt=serverTimestamp();if(needsRead)receiptData.readAt=serverTimestamp();updateDoc(doc(db,"chats",id,"messages",d.id),receiptData).catch(e=>console.warn("রিসিপ্ট আপডেট হয়নি",e)).finally(()=>receiptUpdates.delete(d.id));}}
   });
   if(!snap.size)root.innerHTML='<p class="muted">এখানে প্রথম মেসেজটি পাঠান।</p>';
-  refreshTypingHint();
   root.scrollTop=root.scrollHeight;
  },e=>{$("chatStatus").textContent="মেসেজ লোড হয়নি: "+e.message;});
 }
