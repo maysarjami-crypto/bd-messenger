@@ -361,7 +361,20 @@ $("sendVoiceBtn").addEventListener("click",async()=>{
 });
 
 // WebRTC কল: Firestore কেবল কলের offer/answer ও ICE তথ্য আদান-প্রদানে ব্যবহৃত হয়।
-const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
+// Metered TURN: credential-scoped API key (frontend-safe per Metered documentation).
+const METERED_APP_DOMAIN="bd-messenger.metered.live";
+const METERED_CREDENTIAL_API_KEY="e820bf92610b29bd1cb3855d90ee3de49770";
+let cachedIceServers=null;
+async function getRtcConfig(){
+ if(cachedIceServers)return {iceServers:cachedIceServers};
+ const url=`https://${METERED_APP_DOMAIN}/api/v1/turn/credentials?apiKey=${encodeURIComponent(METERED_CREDENTIAL_API_KEY)}`;
+ const response=await fetch(url,{method:"GET",cache:"no-store"});
+ if(!response.ok)throw new Error("TURN সার্ভারের তথ্য পাওয়া যায়নি (HTTP "+response.status+")। Metered credential ও প্ল্যান পরীক্ষা করুন।");
+ const iceServers=await response.json();
+ if(!Array.isArray(iceServers)||!iceServers.some(x=>x&&String(x.urls||"").startsWith("turn")))throw new Error("Metered থেকে বৈধ TURN সার্ভার পাওয়া যায়নি।");
+ cachedIceServers=iceServers;
+ return {iceServers};
+}
 function startIncomingCallListener(){
  if(incomingCallStop)incomingCallStop();
  if(!currentUser)return;
@@ -403,6 +416,7 @@ async function prepareCall(type){
  $("localVideo").srcObject=localCallStream;
  $("localVideo").classList.toggle("hidden",type!=="video");
  $("remoteVideo").classList.toggle("hidden",type!=="video");
+ const rtcConfig=await getRtcConfig();
  peerConnection=new RTC(rtcConfig);
  if(typeof peerConnection.createOffer!=="function"||typeof peerConnection.createAnswer!=="function"){peerConnection.close();peerConnection=null;throw new Error("এই ব্রাউজারের WebRTC API অসম্পূর্ণ (createOffer পাওয়া যায়নি)। Chrome-এর মূল অ্যাপে লিংক খুলুন।");}
  peerConnection.ontrack=async e=>{
